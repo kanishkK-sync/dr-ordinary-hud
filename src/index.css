@@ -1,0 +1,51 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Force absolute positioning for layers */
+video,
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+video {
+  z-index: 1;
+  transform: scaleX(-1);
+  /* Mirror the webcam */
+}
+
+canvas {
+  z-index: 2;
+  pointer-events: none;
+  /* Let clicks pass through if needed */
+}
+
+#debug-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  color: white;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 16px;
+  pointer-events: none;
+}
