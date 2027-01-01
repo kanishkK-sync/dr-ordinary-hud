@@ -93,7 +93,7 @@ header {
   background: #06081073;
 }
 .brand { font-weight: 700; font-size: 23px; letter-spacing: -.8px; gap: 13px; white-space: nowrap; }
-.brand img { width: 42px; filter: drop-shadow(0 0 8px #ffad3e44); }
+.brand img { width: 42px; height: auto; filter: drop-shadow(0 0 8px #ffad3e44); }
 .brand b { color: var(--gold); font-weight: 600; letter-spacing: -.35px; }
 .status {
   position: absolute;
@@ -146,7 +146,7 @@ nav .divider { margin: 0 10px 0 6px; height: 21px; }
   flex-direction: column;
   align-items: center;
 }
-.description { text-shadow: 0 2px 16px #040516da; }
+.description { width: 100%; text-shadow: 0 2px 16px #040516da; }
 h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
 h1 {
   display: flex;

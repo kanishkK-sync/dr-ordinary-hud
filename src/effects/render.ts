@@ -1,9 +1,9 @@
 import type { Observation, Spell } from '../tracking/gestures'
 import { project } from '../tracking/gestures'
 import type { Preferences } from '../preferences'
-import { drawSeal, sparkColor } from './seals'
+import { drawSeal, sparkColor, type Brush } from './seals'
 
-type Context = CanvasRenderingContext2D
+type Context = Brush
 type Target = { x: number, y: number, radius: number, spell: Spell }
 export type Frame = {
   live: boolean, spell: Spell, prefs: Preferences,
@@ -79,8 +79,10 @@ function paint(c: Context, target: Target, time: number, flash: number, prefs: P
   c.restore()
 }
 
-export function createRenderer(canvas: HTMLCanvasElement, anchor: HTMLElement) {
-  const ctx = canvas.getContext('2d')!
+export type Size = { width: number, height: number, x: number, y: number, radius: number, dpr: number }
+
+export function createRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
+  const ctx = canvas.getContext('2d') as Brush
   let previous: Target[] = []
   let preview = { x: 0, y: 0, radius: 0 }
   let width = 0, height = 0
@@ -88,16 +90,14 @@ export function createRenderer(canvas: HTMLCanvasElement, anchor: HTMLElement) {
   let lastSpell = ''
   let joined = false
 
-  function resize() {
-    const rect = canvas.getBoundingClientRect()
-    const box = anchor.getBoundingClientRect()
-    width = rect.width
-    height = rect.height
-    const dpr = Math.min(window.devicePixelRatio, 2, Math.sqrt(3000000 / (width * height)))
+  function resize(size: Size) {
+    const { x, y, radius, dpr } = size
+    width = size.width
+    height = size.height
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    preview = { x: box.left - rect.left + box.width / 2, y: box.top - rect.top + box.height / 2, radius: box.width / 2 }
+    preview = { x, y, radius }
     previous = []
   }
 

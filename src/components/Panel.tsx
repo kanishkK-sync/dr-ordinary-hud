@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Check, LockKeyhole, Moon, Sun, X } from 'lucide-react'
 import { Emblem } from './Emblem'
 import { spells } from './spells'
@@ -6,10 +6,14 @@ import type { Preferences } from '../preferences'
 
 export function Panel({ title, children, close }: { title: string, children: ReactNode, close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current!
+    const trigger = document.activeElement
     node.showModal()
-    return () => node.close()
+    return () => {
+      node.close()
+      if (trigger instanceof HTMLElement) trigger.focus()
+    }
   }, [])
   return <dialog ref={dialog} aria-labelledby="panel-title" onCancel={close}
     onClick={e => { if (e.target === e.currentTarget) close() }}>
@@ -46,7 +50,8 @@ export function Settings({ prefs, save }: { prefs: Preferences, save: (p: Prefer
 
   return <>
     <div className="setting">Theme
-      <button className="text" onClick={() => save({ ...prefs, light: !prefs.light })} aria-label="Switch theme">
+      <button className="text" onClick={() => save({ ...prefs, light: !prefs.light })}
+        aria-label={prefs.light ? 'Light theme, switch to dark' : 'Dark theme, switch to light'}>
         {prefs.light ? <><Sun size={17}/>Light</> : <><Moon size={17}/>Dark</>}
       </button>
     </div>

@@ -131,21 +131,27 @@ function App() {
     <main className={'app' + (prefs.light ? ' light' : '') + (live ? ' live' : '')}>
       <picture>
         <source media="(orientation: portrait)" srcSet="/sanctum-portrait.webp" />
-        <img className="landscape" src="/sanctum.webp" ref={background} alt="" fetchPriority="high"/>
+        <img className="landscape" width="1672" height="941" src="/sanctum.webp" ref={background} alt="" fetchPriority="high"/>
       </picture>
       <Stage {...{ video, canvas, observation, prefs, live }} spell={spell.id} />
       <header>
-        <div className="brand"><img src="/mark.svg" alt=""/><span>Ordinary <b>HUD</b></span></div>
+        <div className="brand"><img src="/mark.svg" width="42" height="42" alt=""/><span>Ordinary <b>HUD</b></span></div>
         <div className="status" role="status">
           <span className="dot"/>
           {live ? 'Camera live' : busy ? 'Connecting' : 'Preview mode'}
         </div>
         <nav aria-label="Tools">
-          <button className="guide" aria-label="Gesture guide" onClick={() => setModal('Gesture guide')}>
+          <button className="guide" aria-label="Gesture guide" onClick={e => {
+            e.currentTarget.focus()
+            setModal('Gesture guide')
+          }}>
             <BookOpen/><span>Gesture guide</span>
           </button>
           <span className="divider"/>
-          <button className="icon" aria-label="Settings" title="Settings" onClick={() => setModal('Settings')}><Gear /></button>
+          <button className="icon" aria-label="Settings" title="Settings" onClick={e => {
+            e.currentTarget.focus()
+            setModal('Settings')
+          }}><Gear /></button>
           {document.fullscreenEnabled && <button className="icon" title={screenLabel} aria-label={screenLabel}
             onClick={toggleFullscreen}>{full ? <Minimize /> : <Maximize />}</button>}
         </nav>

@@ -1,6 +1,6 @@
 import type { Spell } from '../tracking/gestures'
 
-type Brush = CanvasRenderingContext2D
+export type Brush = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
 const tau = Math.PI * 2
 const palettes = {
   shield: ['#ff6412', '#ff9b25', '#ffdf95'],
@@ -152,7 +152,8 @@ function heart(c: Brush, [fire, gold, hot]: string[], spell: Spell) {
   c.fillRect(-95, -95, 190, 190)
 }
 
-function surface(size: number) {
+function surface(size: number): Brush {
+  if (typeof document === 'undefined') return new OffscreenCanvas(size, size).getContext('2d')!
   const canvas = document.createElement('canvas')
   canvas.height = canvas.width = size
   return canvas.getContext('2d')!
@@ -179,7 +180,7 @@ function layer(spell: Spell, draw: typeof heart) {
   return target.canvas
 }
 
-const cache = new Map<Spell, HTMLCanvasElement[]>()
+const cache = new Map<Spell, (HTMLCanvasElement | OffscreenCanvas)[]>()
 export function drawSeal(c: Brush, spell: Spell, time: number) {
   let layers = cache.get(spell)
   if (!layers) {
