@@ -13,7 +13,17 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', launchOptions: { args: ['--enable-unsafe-swiftshader'] } } },
-    { name: 'firefox', use: { browserName: 'firefox' } },
+    {
+      name: 'firefox',
+      use: {
+        browserName: 'firefox',
+        // Use Windows software rendering for WebGL on hosts without a GPU.
+        launchOptions: { firefoxUserPrefs: process.platform === 'win32' ? {
+          'webgl.force-enabled': true,
+          'webgl.angle.force-warp': true,
+        } : {} },
+      },
+    },
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
 })

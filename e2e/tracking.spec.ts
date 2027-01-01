@@ -45,7 +45,19 @@ test('real MediaPipe on a synthetic camera stream', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start camera' }).click()
   const title = page.getByRole('heading', { level: 1 })
-  await expect(page.getByText('Camera live')).toBeVisible({ timeout: 20000 })
+  const status = page.getByText('Camera live')
+  try {
+    await expect(status.or(page.getByRole('dialog'))).toBeVisible({ timeout: 25000 })
+    await expect(status).toBeVisible({ timeout: 1000 })
+  } catch (error) {
+    const context = await page.evaluate(() => ({
+      graphics: !!new OffscreenCanvas(8, 8).getContext('webgl2'),
+      video: document.querySelector('video')?.readyState,
+      feedback: document.querySelector('dialog')?.textContent,
+    }))
+    console.error('Synthetic camera startup failed', context, errors)
+    throw error
+  }
   await expect(title).toHaveText('Arcane Shield')
   for (const [pose, expected] of [['closed', 'Void Charge'], ['pair', 'Nova Burst'], ['blank', 'Show an open palm to start']]) {
     await page.evaluate(pose => { document.body.dataset.pose = pose }, pose)
