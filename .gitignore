@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local analysis, Playwright and private configuration
+.lab/
+test-results/
+playwright-report/
+.env*
+!.env.example
