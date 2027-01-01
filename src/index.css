@@ -344,6 +344,7 @@ p { font-size: 14px; color: var(--dim); }
   .choices button { width: 48px; height: 48px; border-radius: 50%; background: #090e1fd9; }
   .choices button[aria-pressed=true] { background: #36261e; }
   .light .choices button { background: var(--surface); }
+  .light .choices button[aria-pressed=true] { background: #ffe5b3; outline: 2px solid #fff1cf; }
   .emblem { width: 31px; height: 31px; }
   .primary { font-size: 15px; min-height: 47px; padding: 0 21px; }
   .privacy { margin: 13px 0 max(18px, env(safe-area-inset-bottom)); }
@@ -359,6 +360,12 @@ p { font-size: 14px; color: var(--dim); }
   .privacy { margin: 9px 0; }
   .hint { margin-top: 6px; }
   .status { top: calc(var(--top) + 7px); }
+}
+@media (min-height: 721px) and (max-height: 830px) and (min-width: 621px) {
+  .app { --bottom: 225px; }
+  .dock { padding: 9px 14px; gap: 16px; }
+  .privacy { margin: 12px 0 19px; }
+  .hint { margin-top: 7px; font-size: 15px; }
 }
 @media (max-height: 720px) and (min-width: 621px) {
   .app { --top: 64px; --bottom: 185px; }

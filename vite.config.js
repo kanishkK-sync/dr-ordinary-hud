@@ -11,6 +11,8 @@ const headers = Object.fromEntries(policy.split(/\r?\n\//)[0].trim().split(/\r?\
 
 export default defineConfig({
   plugins: [react()],
+  // Avoid a discovery-triggered reload on first camera use in dev.
+  optimizeDeps: { include: ['@mediapipe/tasks-vision'] },
   preview: { headers },
   worker: { format: 'es' },
 })
