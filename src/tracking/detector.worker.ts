@@ -5,6 +5,11 @@ import { observe, type DetectorMessage } from './gestures'
 
 const send = (message: DetectorMessage) => self.postMessage(message)
 async function start() {
+  // TFLite sends informational CPU initialization messages to stderr.
+  Object.assign(self, { Module: { printErr: (line: string) => {
+    if (line.startsWith('INFO:')) console.info(line)
+    else console.error(line)
+  } } })
   const model = await HandLandmarker.createFromOptions(
     { wasmLoaderPath: new URL(wasmLoaderPath, self.location.href).href,
       wasmBinaryPath: new URL(wasmBinaryPath, self.location.href).href },

@@ -2,12 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="preload" as="image" href="/sanctum.webp" media="(orientation: landscape)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/sanctum-portrait.webp" media="(orientation: portrait)" fetchpriority="high" />
+    <meta name="theme-color" content="#070912" />
+    <meta name="description" content="Cast three animated spells with your hands in Ordinary HUD. Try the camera-free preview or use on-device hand tracking and save a snapshot." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>drstrangear</title>
+    <title>Ordinary HUD — Gesture-controlled magic</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>Enable JavaScript to preview spells and use hand tracking.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
